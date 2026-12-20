@@ -1,0 +1,95 @@
+// Invented organisations and forms. No real people or institutions.
+
+const form = (title, description, rows) => ({
+  source: 'sample',
+  title,
+  description,
+  questions: rows.map(([question, type, required, extra], i) => ({
+    id: `s${i + 1}`,
+    title: question,
+    type,
+    required,
+    ...extra,
+  })),
+});
+
+export const SAMPLES = [
+  {
+    id: 'college-fest',
+    label: 'College fest registration',
+    purposeId: 'event',
+    minorsPossible: false,
+    form: form(
+      'Tarang 2027 - Fest Registration',
+      'Register for Tarang, the annual cultural fest of Nilgiri Valley Institute of Technology. 12 and 13 March 2027, main campus. Fill in all details correctly. Entry only with registration.',
+      [
+        ['Full Name', 'short_text', true],
+        ['Email ID', 'short_text', true],
+        ['WhatsApp Number', 'short_text', true],
+        ['College Name', 'short_text', true],
+        ['Course and Year of Study', 'short_text', true],
+        ['Date of Birth', 'date', true],
+        ['Gender', 'multiple_choice', true, { options: ['Male', 'Female', 'Other'] }],
+        ['Aadhaar Number', 'short_text', true, { description: 'For verification at the gate' }],
+        ['Permanent Address with PIN code', 'paragraph', true],
+        ["Father's Name and Mobile Number", 'short_text', true],
+        ['Category', 'dropdown', true, { options: ['General', 'OBC', 'SC', 'ST', 'EWS'] }],
+        ['Blood Group', 'short_text', false],
+        ['Which events will you take part in?', 'checkboxes', true, { options: ['Group dance', 'Solo singing', 'Street play', 'Quiz', 'Photography'] }],
+        ['Instagram ID', 'short_text', false, { description: 'We will tag you in our posts' }],
+      ],
+    ),
+  },
+  {
+    id: 'coaching-enquiry',
+    label: 'Coaching class enquiry (school students)',
+    purposeId: 'admission',
+    minorsPossible: true,
+    form: form(
+      'Deepstambh Classes - Admission Enquiry 2027-28',
+      'For students of Class 8 to 12 who want to join our Maths and Science batches. Our counsellor will call you back.',
+      [
+        ["Student's Full Name", 'short_text', true],
+        ["Student's Date of Birth", 'date', true],
+        ['Class', 'dropdown', true, { options: ['Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'] }],
+        ['School Name', 'short_text', true],
+        ["Student's Mobile Number", 'short_text', true],
+        ["Parent's Name", 'short_text', true],
+        ["Parent's Mobile Number", 'short_text', true],
+        ["Parent's Occupation", 'short_text', true],
+        ['Annual Family Income', 'multiple_choice', true, { options: ['Below 3 lakh', '3 to 8 lakh', 'Above 8 lakh'] }],
+        ['Marks in last exam (%)', 'short_text', true],
+        ['Upload a passport size photo of the student', 'file_upload', true],
+        ['Religion', 'short_text', false],
+        ['Which subjects do you need help with?', 'checkboxes', true, { options: ['Maths', 'Physics', 'Chemistry', 'Biology'] }],
+      ],
+    ),
+  },
+  {
+    id: 'hackathon',
+    label: 'Hackathon registration (a careful form)',
+    purposeId: 'hackathon',
+    minorsPossible: false,
+    form: form(
+      'ByteMela 24-Hour Hackathon - Team Registration',
+      [
+        'ByteMela is run by the Open Loop student coding club.',
+        "We collect the team lead's name, email and college only to confirm your place, send event updates and arrange food.",
+        'We delete these details 30 days after the event.',
+        'To withdraw your consent or have your details deleted earlier, write to privacy@bytemela.example.',
+        'For a complaint about how we handle your data, contact our grievance officer at grievance@bytemela.example.',
+        'This event is for participants aged 18 and above.',
+      ].join('\n'),
+      [
+        ['Team name', 'short_text', true],
+        ["Team lead's name", 'short_text', true],
+        ["Team lead's email", 'short_text', true],
+        ['College or organisation', 'short_text', true],
+        ['How many people are in your team?', 'dropdown', true, { options: ['1', '2', '3', '4'] }],
+        ['Which track interests you?', 'multiple_choice', true, { options: ['Education', 'Health', 'Climate', 'Open'] }],
+        ['How many vegetarian meals should we arrange?', 'short_text', false],
+        ['I agree to the use of these details as described above', 'checkboxes', true, { options: ['I agree'] }],
+      ],
+    ),
+  },
+];

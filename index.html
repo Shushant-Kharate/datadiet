@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DataDiet: check what your Google Form asks for</title>
+    <meta name="description" content="Check a Google Form for personal data you do not need, get a shorter form, and a matching consent notice in English and Hindi. Draft guidance on India's DPDP Act." />
+    <meta name="theme-color" content="#12332a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <div class="wrap site-head-in">
+        <a class="brand" href="/" aria-label="DataDiet, start again">
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+            <rect x="3" y="2" width="26" height="28" rx="3" fill="#fff" />
+            <path d="M8 8h16" stroke="#12332a" stroke-width="4" />
+            <path d="M8 15h12M8 20h8M8 25h4" stroke="#12332a" stroke-width="2.5" />
+          </svg>
+          <span>DataDiet</span>
+        </a>
+        <p class="head-note">Draft guidance, not legal advice</p>
+      </div>
+    </header>
+
+    <nav id="steps" class="steps" aria-label="Sections of your audit" hidden>
+      <ul class="wrap">
+        <li><a href="#input">Form</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#diet">Diet</a></li>
+        <li><a href="#notice">Notice</a></li>
+        <li><a href="#report">Report</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <div class="wrap intro">
+        <h1>Does your form ask for more than it needs?</h1>
+        <p class="lede">
+          Check a Google Form for personal data you can do without. You get a shorter form and a consent
+          notice that matches it, based on India's Digital Personal Data Protection (DPDP) Act.
+        </p>
+      </div>
+
+      <section id="input" class="wrap" aria-labelledby="input-h">
+        <form id="audit-form" class="card input-card" novalidate>
+          <h2 id="input-h">Your form</h2>
+
+          <div class="tabs" role="tablist" aria-label="How to give us the questions">
+            <button type="button" role="tab" id="tab-link" aria-controls="panel-link" aria-selected="true">Form link</button>
+            <button type="button" role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="false" tabindex="-1">Paste questions</button>
+            <button type="button" role="tab" id="tab-csv" aria-controls="panel-csv" aria-selected="false" tabindex="-1">CSV header</button>
+          </div>
+
+          <div id="panel-link" role="tabpanel" aria-labelledby="tab-link" class="panel">
+            <label for="link">Public Google Form link</label>
+            <input id="link" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://forms.gle/..." aria-describedby="link-hint input-error" />
+            <p id="link-hint" class="hint">
+              Use the link you send to respondents. The form must open without signing in. The link goes to our
+              server function, which uses it only to fetch the public form.
+            </p>
+          </div>
+
+          <div id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" class="panel" hidden>
+            <label for="paste">Questions, one per line</label>
+            <textarea id="paste" rows="7" spellcheck="false" placeholder="Full name&#10;Aadhaar number&#10;Parent's phone number" aria-describedby="paste-hint input-error"></textarea>
+            <p id="paste-hint" class="hint">These stay in your browser. Nothing you paste is sent anywhere.</p>
+          </div>
+
+          <div id="panel-csv" role="tabpanel" aria-labelledby="tab-csv" class="panel" hidden>
+            <label for="csv">Response sheet saved as CSV</label>
+            <input id="csv" type="file" accept=".csv,text/csv" aria-describedby="csv-hint csv-found input-error" />
+            <p id="csv-hint" class="hint">
+              In Google Sheets: File, Download, Comma-separated values. The file is read in your browser. We keep
+              the column headings and drop every response row.
+            </p>
+            <p id="csv-found" class="found" hidden></p>
+          </div>
+
+          <div class="options">
+            <div>
+              <label for="purpose">What is the form for?</label>
+              <select id="purpose" aria-describedby="purpose-hint purpose-error" required>
+                <option value="">Choose a purpose</option>
+              </select>
+              <p id="purpose-hint" class="hint">This decides which questions count as needed.</p>
+              <p id="purpose-error" class="field-error" hidden></p>
+            </div>
+            <label class="check" for="minors">
+              <input id="minors" type="checkbox" />
+              <span>
+                <strong>People under 18 may respond</strong>
+                <span class="hint">Adds the parental consent check.</span>
+              </span>
+            </label>
+          </div>
+
+          <div id="input-error" class="error-box" role="alert" hidden></div>
+
+          <div class="actions">
+            <button id="run" class="btn primary" type="submit">Check this form</button>
+            <span id="run-state" class="hint"></span>
+          </div>
+
+          <div class="samples" role="group" aria-labelledby="samples-h">
+            <p id="samples-h">No form to hand? Try a sample:</p>
+            <div id="samples" class="sample-row"></div>
+          </div>
+        </form>
+      </section>
+
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+      <section id="empty" class="wrap empty" aria-labelledby="empty-h">
+        <h2 id="empty-h">What you will get</h2>
+        <ol>
+          <li><strong>A risk score and a reason for every flag</strong><span>Each question is marked needed, check or not needed for your purpose, with the section of the law behind it.</span></li>
+          <li><strong>A shorter form</strong><span>Which questions to drop, and what to ask instead. For example, an age bracket in place of a full date of birth.</span></li>
+          <li><strong>A notice to paste in</strong><span>In English and Hindi, listing only the questions that remain.</span></li>
+        </ol>
+      </section>
+
+      <div id="output" hidden>
+        <section id="results" class="wrap" aria-labelledby="results-h">
+          <h2 id="results-h" tabindex="-1">Results</h2>
+          <div class="results-grid">
+            <div id="facts"></div>
+            <div id="fields"></div>
+          </div>
+          <div id="checklist"></div>
+        </section>
+
+        <section id="diet" class="band" aria-labelledby="diet-h">
+          <div class="wrap">
+            <h2 id="diet-h">The Diet version of your form</h2>
+            <div id="diet-scores"></div>
+            <div id="diet-body"></div>
+          </div>
+        </section>
+
+        <section id="notice" class="wrap" aria-labelledby="notice-h">
+          <h2 id="notice-h">Consent notice</h2>
+          <p class="section-lede">
+            This notice lists the personal data left in the Diet version. If you keep a question we suggested
+            removing, add it to the notice yourself.
+          </p>
+          <div class="notice-grid">
+            <form id="details" class="card" novalidate autocomplete="off">
+              <p id="details-example" class="example-note" hidden>Example details are filled in for this demo. Replace them with your own.</p>
+              <div class="field">
+                <label for="d-org">Organisation</label>
+                <input id="d-org" name="orgName" type="text" maxlength="160" placeholder="Name of your club, college or shop" />
+              </div>
+              <div class="field">
+                <label for="d-purpose">Purpose, in your own words</label>
+                <textarea id="d-purpose" name="purposeText" rows="2" maxlength="400" placeholder="To register you for the fest and issue entry passes" aria-describedby="d-purpose-hint"></textarea>
+                <p id="d-purpose-hint" class="hint">Leave blank to use a standard sentence for your purpose, in both languages. Text you type is not translated.</p>
+              </div>
+              <div class="field">
+                <label for="d-days">Delete responses after (days)</label>
+                <input id="d-days" name="retentionDays" type="number" min="1" max="3650" step="1" inputmode="numeric" aria-describedby="d-days-error retention-caution" />
+                <p id="d-days-error" class="field-error" hidden></p>
+                <p id="retention-caution" class="caution"></p>
+              </div>
+              <div class="field">
+                <label for="d-withdraw">Contact for withdrawing consent</label>
+                <input id="d-withdraw" name="withdrawContact" type="text" maxlength="200" placeholder="An email someone checks" />
+              </div>
+              <div class="field">
+                <label for="d-griev">Contact for complaints</label>
+                <input id="d-griev" name="grievanceContact" type="text" maxlength="200" placeholder="Name and email or phone" />
+              </div>
+              <p class="hint">These details stay in your browser.</p>
+            </form>
+
+            <div class="notice-out">
+              <div class="notice-bar">
+                <div class="segmented" role="group" aria-label="Notice language">
+                  <button type="button" data-lang="en" aria-pressed="true">English</button>
+                  <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+                </div>
+                <button id="copy-notice" type="button" class="btn">Copy notice</button>
+              </div>
+              <div id="notice-missing"></div>
+              <div id="notice-text" class="notice-text" tabindex="0" role="region" aria-label="Notice text"></div>
+            </div>
+          </div>
+          <div id="howto"></div>
+        </section>
+
+        <section id="report" class="wrap" aria-labelledby="report-h">
+          <div class="report-card">
+            <div>
+              <h2 id="report-h">Report</h2>
+              <p>A summary for your faculty coordinator or owner: both scores, the flagged questions, and what to change.</p>
+            </div>
+            <div class="actions">
+              <button id="print" type="button" class="btn primary">Print or save as PDF</button>
+              <button id="download" type="button" class="btn">Download Markdown</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap foot-grid">
+        <div>
+          <h2>Not legal advice</h2>
+          <p>
+            DataDiet gives draft guidance from a fixed set of rules. It can miss things or flag a question you
+            have good reason to ask. For a decision that matters, check the DPDP Act and Rules or ask a lawyer.
+          </p>
+        </div>
+        <div>
+          <h2>What happens to your data</h2>
+          <p>
+            A form link is sent to our server function only to fetch the public form. Questions you paste, CSV
+            files and notice details stay in your browser. The audit runs here on the page. We have no
+            database, accounts or analytics. Our hosting provider may keep ordinary request logs, which can
+            include the form link.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="print-report" class="print-report"></div>
+    <noscript><p class="wrap">DataDiet runs in your browser and needs JavaScript switched on.</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
