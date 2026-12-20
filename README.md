@@ -2,6 +2,8 @@
 
 Audit a Google Form for personal data it does not need, get a slimmer version, and generate a consent notice (English and Hindi) that matches it.
 
+**Live:** https://datadiet-mu.vercel.app ([sample audit](https://datadiet-mu.vercel.app/?demo=1))
+
 Built for DevSprint 2027 (IBM User Group Jalandhar), Cybersecurity track.
 
 > Draft guidance, not legal advice.
